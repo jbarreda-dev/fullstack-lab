@@ -1,0 +1,96 @@
+<div class="container">
+  <div class="card">
+    <div style="max-width: 700px; margin: 24px auto; padding: 0 12px;">
+      <div class="row" style="margin-bottom: 12px;">
+        <h1 style="margin: 0;">Nuevo Post</h1>
+        <a routerLink="/" class="btn">← Volver</a>
+      </div>
+
+      <pre *ngIf="error">{{ error | json }}</pre>
+
+      <div style="display:grid; gap:10px;">
+        <label>
+          Título
+          <input [(ngModel)]="title" name="title" />
+        </label>
+
+        <label>
+          Autor
+          <input [(ngModel)]="author" name="author" />
+        </label>
+
+        <label>
+          Comentario
+          <textarea rows="5" [(ngModel)]="body" name="body"></textarea>
+        </label>
+
+        <button class="btn btn-success" type="button" (click)="save()" [disabled]="saving">Guardar</button>
+        
+      </div>
+    </div>
+
+    <hr />
+
+    <h2>Carga masiva (Bulk)</h2>
+    <p class="muted">
+      Carga posts desde un archivo .json o pegando un JSON array.
+    </p>
+
+    <label class="muted">Cargar desde archivo (.json):</label>
+    <input type="file" accept=".json,application/json" (change)="onBulkFileSelected($event)" />
+
+    <p *ngIf="selectedFileName" class="muted">
+      Archivo seleccionado: <b>{{ selectedFileName }}</b>
+    </p>
+
+    <!-- Preview -->
+    <div *ngIf="bulkPreviewCount > 0" class="card" style="background:#f9fafb;">
+      <div class="row">
+        <b>Preview</b>
+        <span class="muted">{{ bulkPreviewCount }} posts detectados</span>
+      </div>
+
+      <ul style="margin: 10px 0 0; padding-left: 18px;">
+        <li *ngFor="let s of bulkPreviewSample">
+          <b>{{ s.title }}</b> — <span class="muted">{{ s.author }}</span>
+        </li>
+      </ul>
+
+      <p *ngIf="bulkPreviewCount > 3" class="muted" style="margin-top: 8px;">
+        Mostrando 3 de {{ bulkPreviewCount }}...
+      </p>
+    </div>
+
+    <!-- Errores de validación -->
+    <div *ngIf="bulkValidationErrors.length > 0" class="card" style="background:#fff5f5; border-color:#fecaca;">
+      <b>Errores en el archivo/JSON</b>
+      <p class="muted">Corrige estos campos antes de cargar:</p>
+      <ul style="margin: 8px 0 0; padding-left: 18px;">
+        <li *ngFor="let e of bulkValidationErrors | slice:0:5">{{ e }}</li>
+      </ul>
+      <p *ngIf="bulkValidationErrors.length > 5" class="muted" style="margin-top: 8px;">
+        ...y {{ bulkValidationErrors.length - 5 }} más.
+      </p>
+    </div>
+
+    <textarea rows="10" class="input" [(ngModel)]="bulkJson" name="bulkJson"></textarea>
+
+
+    <div class="row" style="justify-content:flex-start;">
+      <button class="btn btn-success" type="button" (click)="submitBulk()" [disabled]="bulkLoading || bulkValidationErrors.length > 0">
+        {{ bulkLoading ? 'Cargando...' : 'Cargar posts (Bulk)' }}
+      </button>
+    </div>
+
+    <pre *ngIf="bulkResult" class="card" style="background:#f9fafb;">
+    {{ bulkResult | json }}
+    </pre>
+
+    <pre *ngIf="bulkError" class="card" style="background:#fff5f5; border-color:#fecaca;">
+    {{ bulkError | json }}
+    </pre>
+
+  </div>
+</div>
+
+

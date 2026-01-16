@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="card">
+    <div style="max-width: 900px; margin: 24px auto; padding: 0 12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>Posts</h1>
+        <a routerLink="/posts/new">+ Nuevo Post</a>
+      </div>
+
+      <p *ngIf="loading()">Cargando...</p>
+      <p *ngIf="error" class="muted">Ocurrió un error al cargar datos.</p>
+
+      <ul *ngIf="!loading() && !error()">
+        <li *ngFor="let p of filteredPosts()" style="margin-bottom: 12px;">
+          <a [routerLink]="['/posts', p._id]"><b>{{ p.title }}</b></a>
+          <span> — {{ p.author }}</span>
+          <button class="btn btn-danger" style="margin-left: 10px;" (click)="deletePost(p._id)">Eliminar</button>
+          <div style="opacity:.8;">{{ p.body }}</div>
+        </li>
+      </ul>
+
+      <p *ngIf="!loading() && !error() && posts().length === 0">No hay posts.</p>
+    </div>
+  </div>
+</div>

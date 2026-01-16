@@ -1,0 +1,132 @@
+<div class="container">
+  <div class="card">
+    <div style="max-width: 900px; margin: 24px auto; padding: 0 12px;">
+        <a routerLink="/">← Volver</a>
+
+        <pre *ngIf="error" style="white-space: pre-wrap; margin-top: 12px;">{{ error | json }}</pre>
+
+        <!-- POST -->
+        <div style="margin-top: 12px;">
+            <p *ngIf="loadingPost">Cargando post...</p>
+
+            <div *ngIf="!loadingPost && post">
+            <!-- VISTA NORMAL -->
+            <div *ngIf="!editing">
+            <h1 style="margin-bottom: 6px;">{{ post.title }}</h1>
+            <div style="opacity: .8; margin-bottom: 10px;">
+                <b>{{ post.author }}</b> —
+                <span>{{ post.createdAt | dateDMY }}</span>
+            </div>
+
+            <p style="font-size: 16px;">{{ post.body }}</p>
+            </div>
+
+            <!-- FORMULARIO DE EDICIÓN -->
+            <div *ngIf="editing" class="card" style="margin-top: 12px;">
+            <div class="stack">
+                <label>
+                Título
+                <input class="input" [(ngModel)]="editTitle" name="editTitle" />
+                </label>
+
+                <label>
+                Autor
+                <input class="input" [(ngModel)]="editAuthor" name="editAuthor" />
+                </label>
+
+                <label>
+                Body
+                <textarea class="input" rows="5" [(ngModel)]="editBody" name="editBody"></textarea>
+                </label>
+            </div>
+            </div>
+
+            <div class="row" style="justify-content:flex-start; gap:10px; margin-top: 12px;">
+                <button class="btn btn-success" type="button" *ngIf="!editing" (click)="startEdit()">
+                    Editar
+                </button>
+
+                <button class="btn btn-success" type="button" *ngIf="editing" (click)="saveEdit()" [disabled]="savingPost">
+                    {{ savingPost ? 'Guardando...' : 'Guardar cambios' }}
+                </button>
+
+                <button class="btn" type="button" *ngIf="editing" (click)="cancelEdit()">
+                    Cancelar
+                </button>
+
+                <app-confirm-delete
+                    buttonText="Eliminar post"
+                    confirmText="¿Eliminar este post?"
+                    (confirmed)="deletePost()">
+                </app-confirm-delete>
+            </div>
+
+            </div>
+        </div>
+
+        <hr style="margin: 24px 0;" />
+
+        <!-- COMMENTS -->
+        <div>
+            <h2>Comentarios</h2>
+
+            <p *ngIf="loadingComments">Cargando comentarios...</p>
+
+            <ul *ngIf="!loadingComments">
+            <li *ngFor="let c of comments" style="margin-bottom: 12px;">
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <div>
+                    <b>{{ c.name }}</b> ({{ c.email }})
+                    <span style="opacity:.7;"> — {{ c.createdAt | dateDMY }}</span>
+                </div>
+
+                <app-confirm-delete
+                    buttonText="Eliminar"
+                    confirmText="¿Eliminar este comentario?"
+                    (confirmed)="deleteComment(c._id)">
+                </app-confirm-delete>
+                </div>
+
+                <div style="opacity: .9; margin-top: 6px;">
+                {{ c.body }}
+                </div>
+
+            </li>
+            </ul>
+
+            <p *ngIf="!loadingComments && comments.length === 0">No hay comentarios todavía.</p>
+        </div>
+
+        <hr style="margin: 24px 0;" />
+
+        <!-- CREATE COMMENT FORM -->
+        <div>
+            <h3>Agregar comentario</h3>
+
+            <form (ngSubmit)="submitComment()" style="display:grid; gap:10px; max-width: 500px;">
+            <label>
+                Nombre
+                <input [(ngModel)]="name" name="name" required />
+            </label>
+
+            <label>
+                Email
+                <input [(ngModel)]="email" name="email" type="email" required />
+            </label>
+
+            <label>
+                Comentario
+                <textarea [(ngModel)]="body" name="body" rows="4" required></textarea>
+            </label>
+
+            <button class="btn btn-success" type="submit" [disabled]="savingComment">
+                {{ savingComment ? 'Guardando...' : 'Guardar comentario' }}
+            </button>
+            </form>
+        </div>
+    </div>
+
+  </div>
+</div>
+

@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="header-inner">
+    <div class="header-title">
+      📝 Fullstack Lab
+    </div>
+
+    <nav class="header-nav">
+      <a routerLink="/" routerLinkActive="active">Posts</a>
+      <a routerLink="/posts/new" routerLinkActive="active">Nuevo Post</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div *ngIf="errorService.lastMessage()" class="card" style="background:#fff5f5; border-color:#fecaca; margin: 12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <span>{{ errorService.lastMessage() }}</span>
+      <button class="btn" type="button" (click)="errorService.clear()">Cerrar</button>
+    </div>
+  </div>
+  <router-outlet></router-outlet>
+</main>
